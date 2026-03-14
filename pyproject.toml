@@ -1,0 +1,47 @@
+[project]
+name = "goit-pyweb-hw-10"
+version = "0.1.0"
+description = ""
+authors = [
+    { name = "Your Name", email = "you@example.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "colorama (>=0.4.6,<0.5.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "black (>=26.3.1,<27.0.0)",
+    "ruff (>=0.15.6,<0.16.0)",
+    "pre-commit (>=4.5.1,<5.0.0)"
+]
+[tool.poetry]
+name = "goit-pyweb-hw-10"
+version = "0.1.0"
+description = ""
+authors = ["..."]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+
+[tool.poetry.group.dev.dependencies]
+black = "^26.3.1"
+ruff = "^0.4.10"
+pre-commit = "^3.7.0"
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
