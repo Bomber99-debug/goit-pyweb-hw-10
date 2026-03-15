@@ -6,7 +6,7 @@ authors = [
     {name = "Bomber99-debug",email = "andreyrybchenko16@gmail.com"}
 ]
 readme = "README.md"
-requires-python = "~=3.14"
+requires-python = ">=3.10"
 dependencies = [
     "rich (>=14.3.3,<15.0.0)"
 ]

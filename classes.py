@@ -216,7 +216,7 @@ class ConsoleView(View):
     def _records(self, data: AddressBook) -> None:
         for v in data.values():
             print(
-                f"[blue]Name[/blue]: [orang]{v.name}[/orang], "
+                f"[blue]Name[/blue]: [cyan]{v.name}[/cyan], "
                 f"[blue]Phones[/blue]: {', '.join(i.value for i in v.phones)}, "
                 f"[blue]Birthday[/blue] {v.birthday or '-'}"
             )
