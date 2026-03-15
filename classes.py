@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Callable, Dict, List, Optional
 
+from rich import print
+
 
 @dataclass
 class Field:
@@ -60,10 +62,12 @@ class Record:
     def remove_phone(self, value: str | Phone) -> None:
         """Видаляє телефон за рядком або об'єктом Phone."""
         if isinstance(value, str):
-            value = self.find_phone(value)
+            value_phone = self.find_phone(value)
+        else:
+            value_phone = value
 
-        if value:
-            self.phones.remove(value)
+        if value_phone is not None:
+            self.phones.remove(value_phone)
 
     def edit_phone(self, value: str, replace: str) -> None:
         """Замінює існуючий телефон на новий."""
@@ -74,7 +78,8 @@ class Record:
             self.remove_phone(phone_obj)
         else:
             raise ValueError(
-                f"The phone number '{value}' is not in the contact's phone list"
+                f"[bold u red]The phone number '{value}' "
+                f"is not in the contact's phone list[/bold u red]"
             )
 
     def find_phone(self, value: str) -> Optional[Phone]:
@@ -91,7 +96,9 @@ class Record:
         if self.birthday:
             return self.birthday.value
         else:
-            raise AttributeError("Birthday is not set for this contact")
+            raise AttributeError(
+                "[bold u red]Birthday is not set for this contact[/bold u red]"
+            )
 
 
 class AddressBook(UserDict):
@@ -113,7 +120,9 @@ class AddressBook(UserDict):
         if value in self.data:
             del self.data[value]
         else:
-            raise ValueError(f"Name '{value}' is not found in AddressBook")
+            raise ValueError(
+                f"[bold u red]Name '{value}' is not found in AddressBook[/bold u red]"
+            )
 
     def get_upcoming_birthdays(self) -> List[str]:
         """Повертає список днів народження на наступні 7 днів."""
@@ -148,7 +157,7 @@ class AddressBook(UserDict):
         if upcoming_birthdays:
             return upcoming_birthdays
         else:
-            raise AttributeError("No birthdays found")
+            raise AttributeError("[bold u red]No birthdays found[/bold u red]")
 
     def save_data(self, filename: str = "addressbook.pkl") -> None:
         """Серіалізує телефонну книгу у файл."""
@@ -164,7 +173,10 @@ class AddressBook(UserDict):
         except (FileNotFoundError, EOFError):
             return cls()
         except pickle.UnpicklingError:
-            print("Data file is corrupted. Creating new AddressBook.")
+            print(
+                "[bold u red]Data file is corrupted. "
+                "Creating new AddressBook.[/bold u red]"
+            )
             return cls()
 
 
@@ -193,7 +205,7 @@ class ConsoleView(View):
             self._unknown(result_type)
 
     def _unknown(self, result_type: str) -> None:
-        print(f"Unknown result type: {result_type}")
+        print(f"[bold u red]Unknown result type: {result_type}[/bold u red]")
 
     def _message(self, data: str) -> None:
         print(data)
@@ -204,9 +216,9 @@ class ConsoleView(View):
     def _records(self, data: AddressBook) -> None:
         for v in data.values():
             print(
-                f"Name: {v.name}, "
-                f'Phones: {", ".join(i.value for i in v.phones)}, '
-                f"Birthday {v.birthday or '-'}"
+                f"[blue]Name[/blue]: [orang]{v.name}[/orang], "
+                f"[blue]Phones[/blue]: {', '.join(i.value for i in v.phones)}, "
+                f"[blue]Birthday[/blue] {v.birthday or '-'}"
             )
 
     def _birthdays(self, data: list[str]) -> None:

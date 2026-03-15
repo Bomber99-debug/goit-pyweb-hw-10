@@ -1,6 +1,8 @@
 from functools import wraps
 from typing import Any, Callable, Dict, Tuple
 
+from rich import print
+
 from classes import AddressBook, ConsoleView, Record
 
 
@@ -12,18 +14,20 @@ def input_error(func: Callable[..., tuple[str, Any]]) -> Callable[..., tuple[str
         try:
             return func(*args, **kwargs)
         except ValueError as err:
-            return ("message", str(err))
+            return ("message", "[bold u red]" + str(err) + "[/bold u red]")
         except KeyError as err:
-            return ("message", f"Contact '{err.args[0]}' not found.")
+            return (
+                "message",
+                f"[bold u red]Contact '{err.args[0]}' not found.[/bold u red]",
+            )
         except IndexError:
-            return ("message", "Missing arguments.")
+            return ("message", "[bold u red]Missing arguments.[/bold u red]")
         except AttributeError as err:
-            return ("message", str(err))
+            return ("message", "[bold u red]" + str(err) + "[/bold u red]")
 
     return inner
 
 
-@input_error
 def parse_input(user_input: str) -> Tuple[str, ...]:
     """Розбирає введений рядок на команду та аргументи."""
     cmd, *args = user_input.split()
@@ -76,7 +80,6 @@ def show_phone(args: list[str], contacts: AddressBook) -> tuple[str, Record]:
 def birthday(_: list[str], contacts: AddressBook) -> tuple[str, list[str]]:
     """Повертає дні народження на наступні 7 днів."""
     birthday_days = contacts.get_upcoming_birthdays()
-    print(birthday_days)
     return ("birthdays", birthday_days)
 
 
@@ -143,15 +146,15 @@ def main() -> None:
 
         if command in ["close", "exit"]:
             save_data("addressbook.pkl", book)
-            view.show(("message", "Good bye!"))
+            view.show(("message", "[green]Good bye![/green]"))
             break
         elif command == "hello":
-            view.show(("message", "How can I help you?"))
+            view.show(("message", "[green]How can I help you?[/green]"))
         elif command in COMMANDS:
             result = COMMANDS[command](args, book)
             view.show(result)
         else:
-            view.show(("message", "Invalid command."))
+            view.show(("message", "[bold u red]Invalid command.[/bold u red]"))
 
 
 if __name__ == "__main__":

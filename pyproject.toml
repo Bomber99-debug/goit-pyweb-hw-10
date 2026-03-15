@@ -3,11 +3,12 @@ name = "goit-pyweb-hw-10"
 version = "0.1.0"
 description = ""
 authors = [
-    { name = "Your Name", email = "you@example.com" }
+    {name = "Bomber99-debug",email = "andreyrybchenko16@gmail.com"}
 ]
-requires-python = ">=3.10"
+readme = "README.md"
+requires-python = "~=3.14"
 dependencies = [
-    "colorama (>=0.4.6,<0.5.0)",
+    "rich (>=14.3.3,<15.0.0)"
 ]
 
 
@@ -19,29 +20,23 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     "black (>=26.3.1,<27.0.0)",
     "ruff (>=0.15.6,<0.16.0)",
-    "pre-commit (>=4.5.1,<5.0.0)"
+    "pre-commit (>=4.5.1,<5.0.0)",
+    "mypy (>=1.19.1,<2.0.0)"
 ]
-[tool.poetry]
-name = "goit-pyweb-hw-10"
-version = "0.1.0"
-description = ""
-authors = ["..."]
-
-[tool.poetry.dependencies]
-python = "^3.10"
-
-[tool.poetry.group.dev.dependencies]
-black = "^26.3.1"
-ruff = "^0.4.10"
-pre-commit = "^3.7.0"
 
 [tool.black]
 line-length = 88
-target-version = ["py310"]
+target-version = ["py312"]
 
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "B", "I"]
+select = ["E", "F", "W", "I"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
